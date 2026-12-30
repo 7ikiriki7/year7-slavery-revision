@@ -8,7 +8,7 @@ A free, mobile-friendly revision app based mainly on a school topic sheet: *How 
 - **People:** key people with dates, places and maps
 - **Match:** pair dates with events and people with clues, with scramble
 - **Cards:** flashcards
-- **Quiz:** 10 random questions, best score saved on the device
+- **Quiz:** 20 questions per round, best score saved on the device
 - **Exam:** written practice questions with help
 
 ## Notes

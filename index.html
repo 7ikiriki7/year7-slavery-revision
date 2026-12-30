@@ -5,7 +5,7 @@
 <style>
 :root{--bg:#eef3f4;--card:#fff;--ink:#12303a;--mute:#52707a;--sea:#0f5e6e;--on:#fff;--gold:#c98a12;--ok:#1f7a4a;--no:#b3362c;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1d23;--card:#163039;--ink:#e8f1f2;--mute:#9fbac1;--sea:#63c1cf;--on:#0d1d23;--gold:#e5ad45;--ok:#62cf92;--no:#ff8a7e;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 90px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
 main{max-width:600px;margin:auto;padding:16px}h1{font:700 1.6rem/1.2 Georgia,serif;margin:4px 0 12px}h2{font:700 1.2rem Georgia,serif;margin:22px 0 8px}
 .card,details{background:var(--card);border-radius:10px;padding:14px;margin:10px 0}
 summary{font-weight:700;cursor:pointer}
@@ -14,13 +14,13 @@ button.go{background:var(--sea);color:var(--on);text-align:center;font-weight:70
 button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}button.no{border-color:var(--no);text-decoration:line-through}
 .flip{min-height:220px;text-align:center;font-size:1.25rem}
 .tl{border-left:4px solid var(--gold);padding-left:14px}.tl b{color:var(--gold)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-nav button{text-align:center;border:0;margin:0;padding:4px;font-size:.85rem}nav button[aria-current]{background:var(--sea);color:var(--on)}
+nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 8px 8px;border-bottom:3px solid var(--gold);max-width:600px;margin:auto}
+nav button{text-align:center;margin:0;padding:6px 2px;font-size:.85rem;font-weight:700;min-height:58px;line-height:1.3;white-space:pre-line;box-shadow:0 3px 0 var(--sea)}nav button[aria-current]{background:var(--sea);color:var(--on);box-shadow:0 3px 0 var(--gold);border-color:var(--gold)}
 a{color:var(--sea)}.mute{color:var(--mute)}svg{width:100%;height:auto}svg text{fill:var(--ink);font:700 13px system-ui}.land{fill:var(--card);stroke:var(--mute)}.way{fill:none;stroke:var(--gold);stroke-width:4;marker-end:url(#h)}
 .pair{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}.pair button{height:100%;margin:0;font-size:.95rem}.pair .sel{background:var(--sea);color:var(--on)}.pair .ok{background:var(--ok);color:var(--on);text-decoration:none}.pair .no{background:var(--no);color:var(--on);text-decoration:none;animation:shake .3s 2}@keyframes shake{50%{transform:translateX(6px)}}.msg{text-align:center;font-size:1.3rem;font-weight:700;min-height:2em}@media(prefers-reduced-motion:reduce){.pair .no{animation:none}}
 .who{display:flex;gap:12px;align-items:center}.pic{flex:0 0 72px;height:72px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);display:grid;place-items:center;font-size:2rem;overflow:hidden;position:relative}.pic img{position:absolute;width:100%;height:100%;object-fit:cover}
-</style></head><body><main id="app"></main>
-<nav id="nav"></nav>
+</style></head><body><nav id="nav" aria-label="Sections"></nav>
+<main id="app"></main>
 <script>
 const learn=[
 ["The slave trade (TAST)",["Enslaved means forced to work without pay, treated as someone’s property, with no rights.","TAST is the Transatlantic Slave Trade, from the 16th to 19th centuries. Africans were trafficked to the Americas and the Caribbean.","Triangle: 1) goods such as guns and cloth from Britain to Africa; 2) enslaved people across the Atlantic (the Middle Passage); 3) sugar, tobacco and cotton back to Britain.","The Middle Passage was horrific: people were chained and packed below deck, and many died."]],
@@ -61,8 +61,9 @@ function picture(title,alt,done){fetch('https://en.wikipedia.org/api/rest_v1/pag
 const pages={
 Learn(){el('h1','How did the slave trade change people’s lives?');el('p','Tap a topic to open it.','mute');
  el('div','','card').innerHTML=map;
- [['Triangular_trade','Trade map'],['Cape_Coast_Castle','Cape Coast Castle']].forEach(([w,c])=>{const f=el('div','');picture(w,c,u=>{f.className='card';const i=new Image();i.alt=c;i.src=u;i.style.width='100%';f.append(i);const l=el('a',c+' (from Wikipedia)','',f);l.href='https://en.wikipedia.org/wiki/'+w})});
- learn.forEach(([t,p],i)=>{const d=el('details','');el('summary',icons[i]+' '+t,'',d);p.forEach(x=>el('p',x,'',d))})},
+ learn.forEach(([t,p],i)=>{const d=el('details','');el('summary',icons[i]+' '+t,'',d);p.forEach(x=>el('p',x,'',d));
+  const pic={0:['Triangular_trade','Trade map'],1:['Cape_Coast_Castle','Cape Coast Castle']}[i];
+  if(pic){const [w,c]=pic,f=el('div','','',d);picture(w,c,u=>{const im=new Image();im.alt=c;im.src=u;im.style.width='100%';f.append(im);const l=el('a',c+' (from Wikipedia)','',f);l.href='https://en.wikipedia.org/wiki/'+w})}})},
 Dates(){el('h1','Timeline');times.forEach(([y,t],i)=>{const d=el('div','','card tl');el('b',marks[i]+' '+y,'',d);el('div',t,'',d)})},
 People(){el('h1','Key people');el('p','In order of when they made their mark. Tap a name to open it.','mute');
  people.forEach(([n,s,when,where,x,y,w,story])=>{const d=el('details',''),h=el('summary','','who',d),p=el('span',s,'pic',h),t=el('span','','',h);el('b',n,'',t);el('div',when,'mute',t);
@@ -90,16 +91,27 @@ Cards(){let deck=mix(terms),i=0,back=false;
   btn('I knew it',()=>{deck.splice(i,1);i%=deck.length||1;back=false;draw()});
   btn('Show me again later',()=>{i=(i+1)%deck.length;back=false;draw()})};draw()},
 Quiz(){const all=[...terms.map(([a,b])=>[b,a,terms.map(t=>t[0])]),...times.map(([y,t])=>[`When? ${t}`,y,times.map(t=>t[0])])];
- const qs=mix(all).slice(0,10);let n=0,score=0;
+ const extra=[
+  ['What was the Middle Passage?','The voyage from West Africa to the Americas',['The voyage from Britain to Africa','The voyage from the Caribbean to Britain','A road between two plantations']],
+  ['Where is Cape Coast Castle?','Ghana',['Jamaica','Barbados','Nigeria']],
+  ['What were enslaved people forced to grow in Barbados?','Sugar',['Tea','Rice','Coffee']],
+  ['Which port overtook Bristol in the slave trade?','Liverpool',['London','Glasgow','Hull']],
+  ['Who backed the Royal African Company?','King Charles II',['Queen Victoria','King Henry VIII','Queen Elizabeth I']],
+  ['What did the 1807 Act do?','Ended the British slave trade',['Freed all enslaved people','Founded the Royal African Company','Gave Barbados independence']],
+  ['Who received compensation when slavery was abolished?','Slave owners',['Enslaved people','Sailors','The Maroons']],
+  ['Which country was formed after the Haitian Revolution?','Haiti',['Jamaica','Barbados','Ghana']],
+  ['Where was Colston’s statue pulled down in 2020?','Bristol',['Liverpool','London','Manchester']],
+  ['What was the Scramble for Africa?','European countries racing to colonise Africa',['A rebellion on a slave ship','A trade in sugar and tobacco','The building of coastal castles']]];
+ const qs=mix([...extra,...mix(all).slice(0,10)]);let n=0,score=0;
  const draw=()=>{app.innerHTML='';if(n==qs.length){best=Math.max(best,score);try{localStorage.setItem('best',best)}catch(e){}
-   el('h1',`You scored ${score} out of 10`);el('p',`Best so far: ${best}`);btn('Try 10 new questions',pages.Quiz,'go');return}
-  const [q,a,pool]=qs[n];el('p',`Question ${n+1} of 10`,'mute');el('h2',q);let done=false;const bs=[];
+   el('h1',`You scored ${score} out of ${qs.length}`);el('p',`Best so far: ${best}`);btn('Play again',pages.Quiz,'go');return}
+  const [q,a,pool]=qs[n];el('p',`Question ${n+1} of ${qs.length}`,'mute');el('h2',q);let done=false;const bs=[];
   mix([a,...mix(pool.filter(x=>x!=a)).slice(0,3)]).forEach(o=>{const b=btn(o,()=>{if(done)return;done=true;
    if(o==a)score++;else b.className='no';bs.find(x=>x.textContent==a).className='ok';
    el('p',o==a?'Correct!':`The answer is ${a}.`);btn('Next question',()=>{n++;draw()},'go')});bs.push(b)})};draw()},
 Exam(){el('h1','Written practice');el('p','Write your answer on paper first, then open the help. PEE: point, evidence, explain.','mute');
  exam.forEach(([q,a])=>{const d=el('details','');el('summary',q,'',d);el('p',a,'',d)})}
 };
-Object.keys(pages).forEach(k=>btn(k,function(){[...nav.children].forEach(b=>b.removeAttribute('aria-current'));this.setAttribute('aria-current','page');app.innerHTML='';pages[k]();scrollTo(0,0)},'',nav));
+Object.keys(pages).forEach(k=>btn(({Learn:'📖',Dates:'📅',People:'🧑',Match:'🧩',Cards:'🃏',Quiz:'❓',Exam:'📝'})[k]+'\n'+k,function(){[...nav.children].forEach(b=>b.removeAttribute('aria-current'));this.setAttribute('aria-current','page');app.innerHTML='';pages[k]();scrollTo(0,0)},'',nav));
 nav.firstChild.click();
 </script></body></html>
