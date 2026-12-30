@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slave trade revision, Year 7</title>
+<style>
+:root{--bg:#eef3f4;--card:#fff;--ink:#12303a;--mute:#52707a;--sea:#0f5e6e;--on:#fff;--gold:#c98a12;--ok:#1f7a4a;--no:#b3362c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1d23;--card:#163039;--ink:#e8f1f2;--mute:#9fbac1;--sea:#63c1cf;--on:#0d1d23;--gold:#e5ad45;--ok:#62cf92;--no:#ff8a7e;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 90px}
+main{max-width:600px;margin:auto;padding:16px}h1{font:700 1.6rem/1.2 Georgia,serif;margin:4px 0 12px}h2{font:700 1.2rem Georgia,serif;margin:22px 0 8px}
+.card,details{background:var(--card);border-radius:10px;padding:14px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+button{font:inherit;min-height:48px;border:2px solid var(--sea);border-radius:8px;background:var(--card);color:var(--ink);padding:8px 12px;width:100%;margin:5px 0;text-align:left}
+button.go{background:var(--sea);color:var(--on);text-align:center;font-weight:700}
+button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}button.no{border-color:var(--no);text-decoration:line-through}
+.flip{min-height:220px;text-align:center;font-size:1.25rem}
+.tl{border-left:4px solid var(--gold);padding-left:14px}.tl b{color:var(--gold)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{text-align:center;border:0;margin:0;padding:4px;font-size:.85rem}nav button[aria-current]{background:var(--sea);color:var(--on)}
+a{color:var(--sea)}.mute{color:var(--mute)}svg{width:100%;height:auto}svg text{fill:var(--ink);font:700 13px system-ui}.land{fill:var(--card);stroke:var(--mute)}.way{fill:none;stroke:var(--gold);stroke-width:4;marker-end:url(#h)}
+.who{display:flex;gap:12px;align-items:center}.pic{flex:0 0 72px;height:72px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);display:grid;place-items:center;font-size:2rem;overflow:hidden;position:relative}.pic img{position:absolute;width:100%;height:100%;object-fit:cover}
+</style></head><body><main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const learn=[
+["The slave trade (TAST)",["Enslaved means forced to work without pay, treated as someone’s property, with no rights.","TAST is the Transatlantic Slave Trade, from the 16th to 19th centuries. Africans were trafficked to the Americas and the Caribbean.","Triangle: 1) goods such as guns and cloth from Britain to Africa; 2) enslaved people across the Atlantic (the Middle Passage); 3) sugar, tobacco and cotton back to Britain.","The Middle Passage was horrific: people were chained and packed below deck, and many died."]],
+["African coast castles",["Europeans built forts on the West African coast to trade from.","Cape Coast Castle (in today’s Ghana) dates from 1653. Enslaved people were held in dark, crowded dungeons before being forced on to ships.","It was first built by Swedes. The English took it in the 1660s."]],
+["Barbados and plantations",["1625: England claimed Barbados and merchants began colonising it. Settlers arrived in 1627.","Plantations were large farms growing crops such as sugar.","1661: the Barbados Slave Code allowed violent punishment of enslaved people who ran away or fought back. Other colonies copied it.","Plantocracy: government where plantation owners held all the power."]],
+["Royal African Company",["Founded in 1672, backed by King Charles II and his brother James.","At first it was the only English company allowed to trade with Africa. From 1698 other merchants could join in.","Edward Colston, a merchant born in Bristol, was a senior member. The company trafficked many thousands of Africans."]],
+["Bristol and Liverpool",["Slave ports grew rich from TAST profits.","Bristol merchants joined the trade from the 1660s and Bristol led Britain’s slave trade from about 1720 to 1750.","Liverpool then overtook Bristol and became Britain’s biggest slave port.","Money paid for grand buildings, banks and industry. In 2020 protesters pulled down Colston’s statue in Bristol."]],
+["Resistance",["Maroons: people who escaped slavery, and their descendants.","Nanny of the Maroons escaped and led attacks on British plantations in Jamaica in the 1730s.","Bussa led a rebellion in Barbados in 1816. Nanny Grig, an enslaved domestic worker, also led it.","Toussaint L’Ouverture led the Haitian Revolution (1791–1804) against the French. He died in a French prison; Haiti won.","Olaudah Equiano, a West African, was enslaved, later bought his freedom and wrote his life story, which helped the campaign to end the trade."]],
+["Ending it, and after",["Emancipation means granting freedom to enslaved people.","1807: the Slave Trade Act ended the British trade, but people stayed enslaved.","1833: the Abolition of Slavery Act. Many were still forced to work as “apprentices” until 1838. Owners were paid compensation; enslaved people got nothing.","1880s: the Scramble for Africa. European countries raced to colonise Africa. Britain took lands including Ghana and Nigeria.","1950s–60s: colonies such as Nigeria and Barbados sought independence."]]];
+const times=[["1625","English merchants start colonising Barbados"],["1653","Cape Coast Castle built"],["1660s","Bristol merchants start trading in enslaved Africans"],["1661","Barbados Slave Code"],["1672","Royal African Company founded"],["c1720–1750","Bristol dominates Britain’s slave trade"],["1730s","Nanny leads Maroon attacks in Jamaica"],["1791–1804","Haitian Revolution"],["1807","Slave Trade Act"],["1816","Bussa’s Rebellion"],["1833","Abolition of Slavery Act"],["1880s","Scramble for Africa"],["1950s–60s","British Empire coming to an end"]];
+const terms=[["enslaved","Forced to work without pay, treated as property, with no rights"],["TAST","Transatlantic Slave Trade"],["Barbados Slave Code","Rules allowing violent punishment of enslaved people who ran away or fought back"],["plantation","Large farm growing crops such as sugar, worked by enslaved people"],["emancipation","Granting freedom to enslaved people"],["Maroons","People who escaped slavery, and their descendants"],["Middle Passage","The voyage from West Africa to the Americas"],["slave port","A place such as Bristol or Liverpool where slave ships sailed from"],["plantocracy","Government where plantation owners hold all the power"],["Edward Colston","Bristol-born merchant in the Royal African Company"],["Olaudah Equiano","West African who was enslaved and wrote an autobiography"],["Bussa","Led the 1816 rebellion in Barbados"],["Nanny Grig","Enslaved domestic worker who helped lead the 1816 rebellion"],["Toussaint L’Ouverture","Leader of the Haitian Revolution"],["Nanny of the Maroons","Jamaican leader who attacked British plantations in the 1730s"]];
+const exam=[
+["Describe two features of the Middle Passage. (4 marks)","Feature + detail, twice. For example: people were chained and packed tightly below deck, so disease spread. Conditions were brutal, so many died before arriving."],
+["Explain why Bristol became rich from the slave trade. (6 marks)","Point, evidence, explain. Its port faced the Atlantic; merchants traded from the 1660s; it dominated from about 1720 to 1750; profits came from selling goods, trafficking people and importing sugar and tobacco."],
+["Explain how enslaved people resisted. (8 marks)","Use at least two examples: Nanny and the Maroons, Bussa and Nanny Grig, Toussaint L’Ouverture, Equiano’s writing. Say how each challenged slavery, then link them in a conclusion."],
+["“Slavery ended mainly because enslaved people fought back.” How far do you agree? (12 marks)","For: Haiti and Bussa’s Rebellion frightened owners. Against or also: campaigners, Equiano’s book, Acts passed by Parliament (1807, 1833). Give your judgement and a reason."]];
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const map=`<svg viewBox="0 0 360 330" role="img" aria-label="Map of the triangular trade between Britain, West Africa and the Caribbean"><defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c98a12"/></marker></defs>
+<path class="land" d="M0 20L90 30L105 75L60 120L45 160L70 185L130 215L110 265L75 325L55 260L35 200L0 130Z"/><path class="land" d="M275 20L305 15L325 75L285 90L295 60Z"/><path class="land" d="M265 135L330 130L358 180L358 325L320 320L305 255L235 240L225 190Z"/>
+<path class="way" d="M322 85Q360 120 310 175"/><path class="way" d="M232 225Q170 250 108 175"/><path class="way" d="M105 135Q160 40 260 50"/>
+<text x="215" y="18">Britain</text><text x="205" y="78">⚓ Liverpool</text><text x="215" y="98">⚓ Bristol</text><text x="272" y="185">Africa</text><text x="232" y="215">🏰 Cape Coast</text><text x="8" y="70">Americas</text>
+<text x="55" y="138">• Jamaica</text><text x="75" y="156">• Haiti</text><text x="85" y="174">• Barbados</text>
+<text x="250" y="135">1 Goods</text><text x="120" y="255">2 Enslaved people</text><text x="105" y="60">3 Sugar, tobacco</text></svg><p class="mute">Simple sketch map, not to scale.</p>`;
+const people=[
+['Edward Colston','💰','1636–1721. In the company 1680–1692','Born in Bristol; worked mainly in London',220,93,'Edward_Colston','Merchant and senior member of the Royal African Company, which trafficked thousands of Africans. His statue in Bristol was pulled down in 2020.'],
+['Nanny of the Maroons','⛰️','Led Maroons in the 1730s','Blue Mountains, Jamaica. Said to be born in today’s Ghana',58,134,'Nanny_of_the_Maroons','Escaped slavery and led attacks on British plantations. She is a National Hero of Jamaica.'],
+['Olaudah Equiano','✍️','c.1745–1797. Book published 1789','Said he was born in today’s Nigeria; later lived in London',300,65,'Olaudah_Equiano','Enslaved as a child, he bought his freedom in 1766. His autobiography helped the campaign against the slave trade.'],
+['Toussaint L’Ouverture','🇭🇹','c.1743–1803. Revolution from 1791','St Domingue (Haiti); died in prison in France',78,152,'Toussaint_Louverture','Led the revolution against the French plantocracy. Haiti became independent in 1804, after his death.'],
+['Bussa','✊','Rebellion and death: 1816','Born in Africa; enslaved in St Philip, Barbados',88,170,'Bussa','Began a large rebellion against the plantocracy. He was killed in the fighting.'],
+['Nanny Grig','📣','Rebellion: 1816','Simmons plantation, Barbados',88,170,'Nanny_Grig','Enslaved domestic worker who could read. She spread news about freedom and helped lead Bussa’s Rebellion.']];
+const icons=['🚢','🏰','🌴','👑','⚓','✊','📜'];
+const marks=['🌴','🏰','⚓','📜','👑','🚢','⛰️','🇭🇹','⚖️','✊','⚖️','🗺️','🏳️'];
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let best=0;try{best=+localStorage.getItem('best')||0}catch(e){}
+function el(tag,text,cls,parent=app){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function btn(text,fn,cls,parent){const b=el('button',text,cls,parent);b.onclick=fn;return b}
+function picture(title,alt,done){fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+title).then(r=>r.json()).then(j=>{if(j.thumbnail)done(j.thumbnail.source)}).catch(()=>{})}
+const pages={
+Learn(){el('h1','How did the slave trade change people’s lives?');el('p','Tap a topic to open it.','mute');
+ el('div','','card').innerHTML=map;
+ [['Triangular_trade','Trade map'],['Cape_Coast_Castle','Cape Coast Castle']].forEach(([w,c])=>{const f=el('div','');picture(w,c,u=>{f.className='card';const i=new Image();i.alt=c;i.src=u;i.style.width='100%';f.append(i);const l=el('a',c+' (from Wikipedia)','',f);l.href='https://en.wikipedia.org/wiki/'+w})});
+ learn.forEach(([t,p],i)=>{const d=el('details','');el('summary',icons[i]+' '+t,'',d);p.forEach(x=>el('p',x,'',d))})},
+Dates(){el('h1','Timeline');times.forEach(([y,t],i)=>{const d=el('div','','card tl');el('b',marks[i]+' '+y,'',d);el('div',t,'',d)})},
+People(){el('h1','Key people');el('p','In order of when they made their mark. Tap a name to open it.','mute');
+ people.forEach(([n,s,when,where,x,y,w,story])=>{const d=el('details',''),h=el('summary','','who',d),p=el('span',s,'pic',h),t=el('span','','',h);el('b',n,'',t);el('div',when,'mute',t);
+  el('p','Where: '+where,'',d);el('p',story,'',d);const m=el('div','','',d);m.innerHTML=map;m.firstChild.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#d6336c" stroke-width="5"/>`);
+  const a=el('a','Pictures and more on Wikipedia','',d);a.href='https://en.wikipedia.org/wiki/'+w;a.target='_blank';a.rel='noopener';
+  picture(w,n,u=>{const i=new Image();i.alt=n;i.src=u;p.append(i)})})},
+Cards(){let deck=mix(terms),i=0,back=false;
+ const draw=()=>{app.innerHTML='';el('h1','Flashcards');el('p',`${deck.length} cards left. Tap the card to flip it.`,'mute');
+  if(!deck.length){el('p','You know them all. Brilliant!');btn('Start again',pages.Cards,'go');return}
+  btn(deck[i][back?1:0],()=>{back=!back;draw()},'go flip');
+  btn('I knew it',()=>{deck.splice(i,1);i%=deck.length||1;back=false;draw()});
+  btn('Show me again later',()=>{i=(i+1)%deck.length;back=false;draw()})};draw()},
+Quiz(){const all=[...terms.map(([a,b])=>[b,a,terms.map(t=>t[0])]),...times.map(([y,t])=>[`When? ${t}`,y,times.map(t=>t[0])])];
+ const qs=mix(all).slice(0,10);let n=0,score=0;
+ const draw=()=>{app.innerHTML='';if(n==qs.length){best=Math.max(best,score);try{localStorage.setItem('best',best)}catch(e){}
+   el('h1',`You scored ${score} out of 10`);el('p',`Best so far: ${best}`);btn('Try 10 new questions',pages.Quiz,'go');return}
+  const [q,a,pool]=qs[n];el('p',`Question ${n+1} of 10`,'mute');el('h2',q);let done=false;const bs=[];
+  mix([a,...mix(pool.filter(x=>x!=a)).slice(0,3)]).forEach(o=>{const b=btn(o,()=>{if(done)return;done=true;
+   if(o==a)score++;else b.className='no';bs.find(x=>x.textContent==a).className='ok';
+   el('p',o==a?'Correct!':`The answer is ${a}.`);btn('Next question',()=>{n++;draw()},'go')});bs.push(b)})};draw()},
+Exam(){el('h1','Written practice');el('p','Write your answer on paper first, then open the help. PEE: point, evidence, explain.','mute');
+ exam.forEach(([q,a])=>{const d=el('details','');el('summary',q,'',d);el('p',a,'',d)})}
+};
+Object.keys(pages).forEach(k=>btn(k,function(){[...nav.children].forEach(b=>b.removeAttribute('aria-current'));this.setAttribute('aria-current','page');app.innerHTML='';pages[k]();scrollTo(0,0)},'',nav));
+nav.firstChild.click();
+</script></body></html>
