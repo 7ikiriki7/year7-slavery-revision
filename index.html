@@ -17,6 +17,7 @@ button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}button.no{
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{text-align:center;border:0;margin:0;padding:4px;font-size:.85rem}nav button[aria-current]{background:var(--sea);color:var(--on)}
 a{color:var(--sea)}.mute{color:var(--mute)}svg{width:100%;height:auto}svg text{fill:var(--ink);font:700 13px system-ui}.land{fill:var(--card);stroke:var(--mute)}.way{fill:none;stroke:var(--gold);stroke-width:4;marker-end:url(#h)}
+.pair{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}.pair button{height:100%;margin:0;font-size:.95rem}.pair .sel{background:var(--sea);color:var(--on)}.pair .ok{background:var(--ok);color:var(--on);text-decoration:none}.pair .no{background:var(--no);color:var(--on);text-decoration:none;animation:shake .3s 2}@keyframes shake{50%{transform:translateX(6px)}}.msg{text-align:center;font-size:1.3rem;font-weight:700;min-height:2em}@media(prefers-reduced-motion:reduce){.pair .no{animation:none}}
 .who{display:flex;gap:12px;align-items:center}.pic{flex:0 0 72px;height:72px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);display:grid;place-items:center;font-size:2rem;overflow:hidden;position:relative}.pic img{position:absolute;width:100%;height:100%;object-fit:cover}
 </style></head><body><main id="app"></main>
 <nav id="nav"></nav>
@@ -68,6 +69,20 @@ People(){el('h1','Key people');el('p','In order of when they made their mark. Ta
   el('p','Where: '+where,'',d);el('p',story,'',d);const m=el('div','','',d);m.innerHTML=map;m.firstChild.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#d6336c" stroke-width="5"/>`);
   const a=el('a','Pictures and more on Wikipedia','',d);a.href='https://en.wikipedia.org/wiki/'+w;a.target='_blank';a.rel='noopener';
   picture(w,n,u=>{const i=new Image();i.alt=n;i.src=u;p.append(i)})})},
+Match(kind='Dates'){app.innerHTML='';el('h1','Match the pairs');
+ ['Dates','People'].forEach(k=>btn(k+(k==kind?' ✓':''),()=>pages.Match(k),k==kind?'go':''));
+ const all=kind=='Dates'?times:[['Colston','Royal African Company merchant'],['Nanny of the Maroons','Fought from the mountains of Jamaica'],['Equiano','Wrote his life story'],['Toussaint L’Ouverture','Led the Haitian Revolution'],['Bussa','His name is given to the 1816 rebellion'],['Nanny Grig','Spread news of freedom in Barbados']];
+ const set=mix(all).slice(0,5);el('p','Tap one on the left, then its partner on the right.','mute');
+ const msg=el('div','','msg'),grid=el('div','','pair');msg.setAttribute('aria-live','polite');let pick=null,found=0,wait=false;
+ const left=mix(set),right=mix(set);
+ left.forEach((l,i)=>{[[l,0],[right[i],1]].forEach(([pair,side])=>{const b=btn(pair[side],()=>{if(wait)return;
+   if(!side){if(pick)pick.b.classList.remove('sel');pick={b,pair};b.classList.add('sel');msg.textContent='';return}
+   if(!pick){msg.textContent='Start on the left';return}
+   const a=pick.b;a.classList.remove('sel');
+   if(pick.pair==pair){[a,b].forEach(x=>{x.className='ok';x.disabled=true});msg.textContent=++found==set.length?'🎉🏆 All matched! 🏆🎉':'✅ Correct!'}
+   else{wait=true;[a,b].forEach(x=>x.className='no');msg.textContent='❌ Not a match. Try again';setTimeout(()=>{a.className=b.className='';wait=false},900)}
+   pick=null},'',grid)})});
+ btn('🔀 Scramble and play again',()=>pages.Match(kind),'go')},
 Cards(){let deck=mix(terms),i=0,back=false;
  const draw=()=>{app.innerHTML='';el('h1','Flashcards');el('p',`${deck.length} cards left. Tap the card to flip it.`,'mute');
   if(!deck.length){el('p','You know them all. Brilliant!');btn('Start again',pages.Cards,'go');return}
