@@ -10,11 +10,6 @@ A free, mobile-friendly revision app based mainly on a school topic sheet: *How 
 - **Quiz:** 10 random questions, best score saved on the device
 - **Exam:** written practice questions with help
 
-## Publish with GitHub Pages
-1. Create a public repository and upload `index.html` and `README.md`.
-2. Go to **Settings → Pages → Deploy from a branch**, choose `main` and `/ (root)`, then save.
-3. Open `https://YOUR-USERNAME.github.io/year7-slavery-revision/`.
-
 ## Notes
 - Pictures load from Wikipedia, so they need an internet connection. Each image has its own licence and credit terms on Wikipedia or Wikimedia Commons.
 - Maps drawn in the app are simple sketches, not to scale.
